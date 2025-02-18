@@ -13,7 +13,7 @@ class DequeTest {
 
     @BeforeEach
     void setUp() {
-        deque = new DoublyLinkedDeque<Integer>();
+        deque = new DoublyLinkedDeque<Integer>(); // Assuming MyDeque is an implementation of Deque
     }
 
     // Test for addFirst()
@@ -72,4 +72,46 @@ class DequeTest {
         assertEquals(1, deque.peekFirst());
     }
 
-    //
+    // Test for peekFirst() when deque is empty
+    @Test
+    void testPeekFirstEmptyDeque() {
+        assertThrows(NoSuchElementException.class, () -> deque.peekFirst());
+    }
+
+    // Test for peekLast()
+    @Test
+    void testPeekLast() {
+        deque.addFirst(1);
+        deque.addLast(2);
+        assertEquals(2, deque.peekLast());
+    }
+
+    // Test for peekLast() when deque is empty
+    @Test
+    void testPeekLastEmptyDeque() {
+        assertThrows(NoSuchElementException.class, () -> deque.peekLast());
+    }
+
+    // Test for combining addFirst, addLast, removeFirst, and removeLast
+    @Test
+    void testMixedOperations() {
+        deque.addFirst(1);
+        deque.addLast(2);
+        deque.addFirst(3);
+        deque.addLast(4);
+        
+        assertEquals(3, deque.peekFirst());
+        assertEquals(4, deque.peekLast());
+
+        assertEquals(3, deque.removeFirst());
+        assertEquals(4, deque.removeLast());
+        
+        assertEquals(1, deque.peekFirst());
+        assertEquals(2, deque.peekLast());
+        
+        deque.removeFirst();
+        deque.removeLast();
+        assertThrows(NoSuchElementException.class, () -> deque.peekFirst());
+        assertThrows(NoSuchElementException.class, () -> deque.peekLast());
+    }
+}

@@ -1,8 +1,10 @@
-**
+package list;
+/**
  * A doubly linked list implementation of the List interface.
  * @param <T> the type of elements in this list
  */
-class DoublyLinkedList<T> implements List<T> {
+class DoublyLinkedList<T> implements List<T> 
+{
     
     private class Node {
         private T data;
@@ -64,5 +66,29 @@ class DoublyLinkedList<T> implements List<T> {
     public T get(int index) {
         // TODO: fill in this method
         return null;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void remove(int index) {
+        // TODO: fill in this method
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getLength() {
+        return size;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean isEmpty() {
+        return size == 0;
     }
 }
