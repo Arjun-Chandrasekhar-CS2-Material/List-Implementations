@@ -111,6 +111,6 @@ class SinglyLinkedListTest {
         
         assertEquals(5, list.get(0));
         assertEquals(2, list.get(2));
-        assertEquals(2, list.getLength());
+        assertEquals(3, list.getLength());
     }
 }
