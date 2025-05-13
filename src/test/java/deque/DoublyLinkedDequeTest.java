@@ -13,7 +13,7 @@ class DoublyLinkedDequeTest {
 
     @BeforeEach
     void setUp() {
-        deque = new DoublyLinkedDeque<Integer>(); // Assuming MyDeque is an implementation of Deque
+        deque = new DoublyLinkedDeque<Integer>(); // Assuming DoublyLinkedDeque is an implementation of Deque
     }
 
     // Test for addFirst()
