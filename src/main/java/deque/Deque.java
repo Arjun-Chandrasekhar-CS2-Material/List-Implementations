@@ -1,7 +1,7 @@
 package deque;
 
 /**
- * A deque interface extending the List interface.
+ * A generic interface for the deque ADT
  * @param <T> the type of elements in this deque
  */
 public interface Deque<T> {

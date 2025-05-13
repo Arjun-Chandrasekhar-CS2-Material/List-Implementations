@@ -55,7 +55,7 @@ class DoublyLinkedDequeTest {
         deque.addLast(2);
         assertEquals(2, deque.removeLast());
         assertEquals(1, deque.peekFirst());
-        assertNull(deque.peekLast());
+        assertEquals(1, deque.peekLast());
     }
 
     // Test for removeLast() when deque is empty
