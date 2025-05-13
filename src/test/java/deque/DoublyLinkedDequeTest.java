@@ -7,7 +7,7 @@ import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class DequeTest {
+class DoublyLinkedDequeTest {
 
     private Deque<Integer> deque;
 
