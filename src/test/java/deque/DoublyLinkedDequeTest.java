@@ -114,4 +114,50 @@ class DoublyLinkedDequeTest {
         assertThrows(NoSuchElementException.class, () -> deque.peekFirst());
         assertThrows(NoSuchElementException.class, () -> deque.peekLast());
     }
+
+    @Test
+    void testPeekOperationsDoNotRemoveElements() {
+        deque.addFirst(1);
+        deque.addLast(2);
+
+        assertEquals(1, deque.peekFirst());
+        assertEquals(2, deque.peekLast());
+        assertEquals(1, deque.removeFirst());
+        assertEquals(2, deque.removeLast());
+    }
+
+    @Test
+    void testDequeCanBeReusedAfterBecomingEmpty() {
+        deque.addFirst(1);
+        deque.addLast(2);
+        deque.removeFirst();
+        deque.removeLast();
+
+        assertThrows(NoSuchElementException.class, () -> deque.peekFirst());
+        deque.addLast(3);
+        deque.addFirst(2);
+        deque.addLast(4);
+
+        assertEquals(2, deque.peekFirst());
+        assertEquals(4, deque.peekLast());
+        assertEquals(2, deque.removeFirst());
+        assertEquals(3, deque.removeFirst());
+        assertEquals(4, deque.removeLast());
+    }
+
+    @Test
+    void testAlternatingOperationsPreserveOrder() {
+        deque.addLast(2);
+        deque.addFirst(1);
+        deque.addLast(4);
+        deque.addFirst(0);
+        deque.removeLast();
+        deque.addLast(3);
+
+        assertEquals(0, deque.removeFirst());
+        assertEquals(1, deque.removeFirst());
+        assertEquals(2, deque.removeFirst());
+        assertEquals(3, deque.removeFirst());
+        assertThrows(NoSuchElementException.class, () -> deque.removeFirst());
+    }
 }

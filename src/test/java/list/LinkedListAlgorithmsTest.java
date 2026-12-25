@@ -177,4 +177,57 @@ class LinkedListAlgorithmsTest {
         assertEquals(5, doublyList.get(1));
         assertEquals(10, doublyList.get(2));
     }
+
+    @Test
+    void testSearchReturnsFirstDuplicateInBothLinkedLists() {
+        singlyList.append(7);
+        singlyList.append(3);
+        singlyList.append(7);
+        doublyList.append(7);
+        doublyList.append(3);
+        doublyList.append(7);
+
+        assertEquals(0, LinkedListAlgorithms.search(singlyList, 7));
+        assertEquals(0, LinkedListAlgorithms.search(doublyList, 7));
+    }
+
+    @Test
+    void testSearchChecksHeadAndTailInBothLinkedLists() {
+        singlyList.append(11);
+        singlyList.append(12);
+        singlyList.append(13);
+        doublyList.append(11);
+        doublyList.append(12);
+        doublyList.append(13);
+
+        assertEquals(0, LinkedListAlgorithms.search(singlyList, 11));
+        assertEquals(2, LinkedListAlgorithms.search(singlyList, 13));
+        assertEquals(0, LinkedListAlgorithms.search(doublyList, 11));
+        assertEquals(2, LinkedListAlgorithms.search(doublyList, 13));
+    }
+
+    @Test
+    void testSortHandlesDuplicatesAndNegativeValuesInBothLinkedLists() {
+        singlyList.append(-2);
+        singlyList.append(5);
+        singlyList.append(-2);
+        singlyList.append(0);
+        doublyList.append(-2);
+        doublyList.append(5);
+        doublyList.append(-2);
+        doublyList.append(0);
+
+        LinkedListAlgorithms.sort(singlyList);
+        LinkedListAlgorithms.sort(doublyList);
+
+        assertEquals(-2, singlyList.get(0));
+        assertEquals(-2, singlyList.get(1));
+        assertEquals(0, singlyList.get(2));
+        assertEquals(5, singlyList.get(3));
+
+        assertEquals(-2, doublyList.get(0));
+        assertEquals(-2, doublyList.get(1));
+        assertEquals(0, doublyList.get(2));
+        assertEquals(5, doublyList.get(3));
+    }
 }

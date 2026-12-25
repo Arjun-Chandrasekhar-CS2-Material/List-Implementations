@@ -113,4 +113,75 @@ class SinglyLinkedListTest {
         assertEquals(2, list.get(2));
         assertEquals(3, list.getLength());
     }
+
+    // Test for insertAt() at the end of the list
+    @Test
+    void testInsertAtEnd() {
+        list.append(10);
+        list.insertAt(1, 20);
+
+        assertEquals(10, list.get(0));
+        assertEquals(20, list.get(1));
+        assertEquals(2, list.getLength());
+    }
+
+    // Test for insertAt() with a negative index
+    @Test
+    void testInsertAtNegativeIndex() {
+        assertThrows(IndexOutOfBoundsException.class, () -> list.insertAt(-1, 20));
+    }
+
+    // Test for get() and remove() with negative indices
+    @Test
+    void testNegativeIndices() {
+        list.append(10);
+
+        assertThrows(IndexOutOfBoundsException.class, () -> list.get(-1));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.remove(-1));
+        assertEquals(1, list.getLength());
+    }
+
+    // Test removing elements until the list is empty
+    @Test
+    void testRemoveToEmpty() {
+        list.append(10);
+        list.append(20);
+        list.remove(1);
+
+        assertFalse(list.isEmpty());
+        assertEquals(10, list.get(0));
+        list.remove(0);
+
+        assertTrue(list.isEmpty());
+        assertEquals(0, list.getLength());
+        assertThrows(IndexOutOfBoundsException.class, () -> list.get(0));
+    }
+
+    // Test for operations with indices at the boundaries
+    @Test
+    void testBoundaryOperations() {
+        list.prepend(20);
+        list.prepend(10);
+        list.append(40);
+        list.insertAt(2, 30);
+        list.remove(1);
+
+        assertEquals(3, list.getLength());
+        assertEquals(10, list.get(0));
+        assertEquals(30, list.get(1));
+        assertEquals(40, list.get(2));
+    }
+
+    // Test that the list can hold more than the array-based implementation's default capacity
+    @Test
+    void testLargeList() {
+        for (int i = 0; i < 25; i++) {
+            list.append(i);
+        }
+
+        assertEquals(25, list.getLength());
+        for (int i = 0; i < 25; i++) {
+            assertEquals(i, list.get(i));
+        }
+    }
 }
